@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Konatham Nikhil Reddy — ECE Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg2: #161512;
+    --bg3: #1e1c18;
+    --gold: #C8922A;
+    --gold2: #e8b44a;
+    --cream: #F5F0E8;
+    --muted: #8a8070;
+    --text: #e8e2d8;
+    --accent: #2E4A7A;
+    --accent2: #3a5a8a;
+    --border: rgba(200,146,42,0.2);
+    --card: #181614;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(15,14,12,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-contact a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 0.4rem 1.1rem;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-contact a:hover { background: var(--gold); color: var(--bg); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(200,146,42,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 70%, rgba(46,74,122,0.08) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 820px; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+  .hero-tag span { opacity: 0.5; margin: 0 0.5rem; }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 0.75;
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 0.75rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold2); }
+  .btn-secondary {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.75rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-monogram {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 16vw, 18rem);
+    font-weight: 700;
+    color: rgba(200,146,42,0.05);
+    user-select: none;
+    letter-spacing: -0.05em;
+    z-index: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold); opacity: 0.4;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 4rem;
+    align-items: start;
+    max-width: 1100px;
+  }
+  .about-text p {
+    color: var(--text);
+    opacity: 0.8;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--cream); font-weight: 600; opacity: 1; }
+  .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .info-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+  }
+  .info-card h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+  .info-card ul { list-style: none; }
+  .info-card ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 0.5rem; align-items: baseline;
+  }
+  .info-card ul li:last-child { border-bottom: none; }
+  .info-card ul li strong { color: var(--text); font-weight: 500; }
+  .detail-row { display: flex; flex-direction: column; gap: 0.15rem; }
+  .detail-row .key {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .detail-row .val { font-size: 0.92rem; color: var(--cream); }
+  .interests { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .interest-tag {
+    font-size: 0.75rem;
+    background: rgba(200,146,42,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(200,146,42,0.25);
+    border-radius: 2px;
+    padding: 0.25rem 0.7rem;
+    letter-spacing: 0.04em;
+  }
+  .contact-row { display: flex; flex-direction: column; gap: 0.7rem; }
+  .contact-row a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .contact-row a:hover { color: var(--gold); }
+  .contact-row .ico { font-size: 1rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg); }
+  .projects-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+    margin-top: -1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card:hover { border-color: rgba(200,146,42,0.3); transform: translateY(-2px); }
+  .project-header {
+    padding: 1.8rem 2rem 1.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem;
+  }
+  .proj-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+  .project-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.25;
+  }
+  .proj-type {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+  .project-body { padding: 1.6rem 2rem; }
+  .project-body p {
+    font-size: 0.92rem;
+    color: var(--text);
+    opacity: 0.75;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .project-body ul {
+    margin: 0 0 1.4rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .project-body ul li {
+    font-size: 0.88rem;
+    color: var(--text);
+    opacity: 0.7;
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    border-left: 2px solid rgba(200,146,42,0.2);
+    margin-bottom: 0.4rem;
+    line-height: 1.7;
+    position: relative;
+  }
+  .learning-box {
+    background: rgba(46,74,122,0.12);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 4px 4px 0;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-bottom: 1.4rem;
+  }
+  .learning-box strong { color: #7aafff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: rgba(200,146,42,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 2px;
+    padding: 0.2rem 0.65rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+  .skills-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    margin-top: -1.5rem;
+    line-height: 1.8;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+  }
+  .skill-group {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+  }
+  .skill-group h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    font-size: 0.8rem;
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    padding: 0.28rem 0.7rem;
+  }
+
+  /* ── COURSES ── */
+  #courses { background: var(--bg); }
+  .course-list { display: flex; flex-direction: column; gap: 1.5rem; max-width: 860px; }
+  .course-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 4px;
+    padding: 1.6rem 2rem;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+  .course-card:hover { border-color: rgba(200,146,42,0.25); }
+  .course-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(200,146,42,0.25);
+    line-height: 1;
+    margin-top: 0.1rem;
+  }
+  .course-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  .course-body p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 0.9rem;
+  }
+
+  /* ── REFLECTION ── */
+  #reflection { background: var(--bg2); }
+  .reflection-quote {
+    background: var(--bg3);
+    border-left: 4px solid var(--gold);
+    padding: 2rem 2.5rem;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 3rem;
+    max-width: 860px;
+  }
+  .reflection-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+  }
+  .reflection-quote cite {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .reflection-table {
+    width: 100%; border-collapse: collapse;
+    max-width: 1000px;
+    font-size: 0.85rem;
+  }
+  .reflection-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.7rem 1rem;
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,0.06);
+    text-align: left;
+  }
+  .reflection-table td {
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+    opacity: 0.75;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .reflection-table td:first-child { color: var(--cream); opacity: 1; font-weight: 500; }
+  .reflection-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 900px;
+    align-items: start;
+  }
+  .contact-block p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-item .ico { font-size: 1.2rem; }
+  .contact-item .lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+  .contact-item .val { font-size: 0.88rem; color: inherit; }
+  .resume-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+  }
+  .resume-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .resume-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+  .resume-row { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .resume-item {
+    display: flex; justify-content: space-between;
+    font-size: 0.82rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .resume-item .rkey { color: var(--muted); }
+  .resume-item .rval { color: var(--cream); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+  footer .footer-links { display: flex; gap: 1.5rem; }
+  footer .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.2; margin: 0 3rem;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-monogram { display: none; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    .reflection-table { font-size: 0.78rem; }
+    .reflection-table th, .reflection-table td { padding: 0.5rem 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="top">
+  <a href="#hero" class="nav-logo">NR.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-contact">
+    <a href="mailto:nikhilreddy.k.2025@vit.ac.in">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-monogram">NR</div>
+  <div class="hero-content fade-up">
+    <p class="hero-tag">B.Tech ECE <span>·</span> VIT Vellore <span>·</span> 2025–2026</p>
+    <h1>Konatham<br/>Nikhil Reddy</h1>
+    <p class="hero-subtitle">ECE Engineer · Embedded Systems · FPGA Design · IoT</p>
+    <p class="hero-desc">
+      First-year engineer at VIT Vellore building hardware-software systems that bridge the physical and digital worlds — from FPGA-based gesture recognition to full-stack web portals.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-value">8.5</span>
+        <span class="stat-label">CGPA · Sem I</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">3</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">4</span>
+        <span class="stat-label">Core Courses</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Contact</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01 — About</div>
+  <h2>Driven by curiosity,<br/><em>built on circuits.</em></h2>
+  <div class="about-grid fade-up">
+    <div class="about-text">
+      <p>
+        I am <strong>Konatham Nikhil Reddy</strong>, a first-year B.Tech student specialising in
+        <strong>Electronics and Communication Engineering (ECE)</strong> at VIT Vellore.
+        With a strong foundation in mathematics and physics, I am passionate about embedded systems,
+        signal processing, and hardware-software integration.
+      </p>
+      <p>
+        My academic journey has been driven by curiosity and a desire to solve real-world engineering
+        problems. I achieved a <strong>CGPA of 8.5</strong> in my first semester, reflecting
+        dedication to both core engineering subjects and communication skills.
+      </p>
+      <p>
+        I aspire to build intelligent hardware systems that bridge the physical and digital worlds,
+        with a particular focus on <strong>FPGA-based design, IoT, and embedded AI applications</strong>.
+      </p>
+    </div>
+
+    <div class="about-cards">
+      <div class="info-card">
+        <h4>Academic Details</h4>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div class="detail-row"><span class="key">Name</span><span class="val">Konatham Nikhil Reddy</span></div>
+          <div class="detail-row"><span class="key">Register No.</span><span class="val">25BEC0190</span></div>
+          <div class="detail-row"><span class="key">Branch</span><span class="val">B.Tech ECE (Core)</span></div>
+          <div class="detail-row"><span class="key">Institution</span><span class="val">VIT Vellore</span></div>
+          <div class="detail-row"><span class="key">Semester · CGPA</span><span class="val">I · 8.5 / 10</span></div>
+          <div class="detail-row"><span class="key">Academic Year</span><span class="val">2025 – 2026</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>Interests & Focus Areas</h4>
+        <div class="interests">
+          <span class="interest-tag">FPGA &amp; Digital Design</span>
+          <span class="interest-tag">Embedded Systems</span>
+          <span class="interest-tag">Signal Processing</span>
+          <span class="interest-tag">IoT &amp; Sensor Networks</span>
+          <span class="interest-tag">Software Development</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4>Contact</h4>
+        <div class="contact-row">
+          <a href="mailto:nikhilreddy.k.2025@vit.ac.in"><span class="ico">✉</span> nikhilreddy.k.2025@vit.ac.in</a>
+          <a href="#"><span class="ico">🏛</span> VIT Vellore, Tamil Nadu, India</a>
+          <a href="#"><span class="ico">#</span> Reg. No: 25BEC0190</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 02 — Projects</div>
+  <h2>Engineering work<br/><em>that matters.</em></h2>
+  <p class="projects-intro">Three projects spanning embedded hardware, software development, and full-stack web — each demonstrating a distinct facet of applied engineering.</p>
+
+  <!-- Project 01 -->
+  <div class="project-card fade-up">
+    <div class="project-header">
+      <div>
+        <p class="proj-num">// PROJECT 01</p>
+        <h3>FPGA-Based Real-Time Gesture Recognition with Ultrasonic Sensors</h3>
+        <p class="proj-type">Hardware / Embedded Systems Project</p>
+      </div>
+    </div>
+    <div class="project-body">
+      <p>A hardware-level gesture recognition system designed and implemented on an FPGA development board. The system uses an array of ultrasonic sensors (HC-SR04) to detect hand gestures in real-time by measuring precise time-of-flight distances and mapping them to predefined gesture patterns.</p>
+      <ul>
+        <li>Designed a digital signal acquisition module in VHDL to interface multiple HC-SR04 ultrasonic sensors with the FPGA, handling trigger pulses and echo measurement at microsecond precision.</li>
+        <li>Implemented a finite state machine (FSM) for gesture classification, recognising at least five distinct gestures (swipe left, swipe right, push, pull, and hold) with high accuracy.</li>
+        <li>Developed a real-time processing pipeline on the FPGA to minimise latency — gesture identification is achieved within 50ms of sensor data capture.</li>
+        <li>Integrated an output module to drive LEDs or a 7-segment display for visual confirmation, demonstrating hardware-software co-design principles.</li>
+        <li>Documented the complete system architecture including block diagrams, pin assignment tables, timing diagrams, and test bench simulation results.</li>
+      </ul>
+      <div class="learning-box">
+        <strong>Learning Outcome</strong> — Demonstrated core competencies in digital design, hardware description languages, and real-time embedded systems — directly aligned with ECE core curriculum objectives.
+      </div>
+      <div class="tags">
+        <span class="tag">FPGA</span>
+        <span class="tag">VHDL / Verilog</span>
+        <span class="tag">Ultrasonic Sensors</span>
+        <span class="tag">Real-Time Processing</span>
+        <span class="tag">Xilinx Vivado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 02 -->
+  <div class="project-card fade-up">
+    <div class="project-header">
+      <div>
+        <p class="proj-num">// PROJECT 02</p>
+        <h3>Bank Management System</h3>
+        <p class="proj-type">Software Development Project</p>
+      </div>
+    </div>
+    <div class="project-body">
+      <p>A fully functional console-based banking application developed in Java that simulates essential operations of a real bank. The system supports multiple account types, transaction processing, and persistent data storage using file I/O.</p>
+      <ul>
+        <li>Designed the system using object-oriented principles — defined classes for Account, Customer, Transaction, and Bank with appropriate encapsulation and inheritance.</li>
+        <li>Implemented core banking operations: account creation (savings/current), deposit, withdrawal, fund transfer, mini-statement generation, and account closure.</li>
+        <li>Developed file-based persistent storage to save and retrieve customer records and transaction histories across sessions, ensuring data integrity.</li>
+        <li>Incorporated input validation and error handling to manage edge cases such as insufficient balance, invalid account numbers, and duplicate entries.</li>
+        <li>Built an admin panel for bank officers to view all accounts, freeze accounts, and generate summary reports — demonstrating role-based access control logic.</li>
+      </ul>
+      <div class="learning-box">
+        <strong>Learning Outcome</strong> — Strengthened understanding of Java OOP concepts, data persistence, and software design patterns applicable across embedded and application-level programming.
+      </div>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Object-Oriented Programming</span>
+        <span class="tag">File Handling</span>
+        <span class="tag">CLI Application</span>
+        <span class="tag">Digital Logic &amp; Design</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 03 -->
+  <div class="project-card fade-up">
+    <div class="project-header">
+      <div>
+        <p class="proj-num">// PROJECT 03</p>
+        <h3>Electricity Management Portal</h3>
+        <p class="proj-type">Web / Database Application</p>
+      </div>
+    </div>
+    <div class="project-body">
+      <p>A web-based portal designed to monitor and manage electricity consumption data for residential or institutional users. The application enables administrators to track unit usage, generate bills, manage user accounts, and analyse consumption trends.</p>
+      <ul>
+        <li>Developed the backend in Python, implementing a RESTful structure to handle user requests for data submission, retrieval, and reporting.</li>
+        <li>Designed a relational database schema to store meter readings, billing records, user profiles, and tariff configurations — supporting efficient query-based reporting.</li>
+        <li>Built a dashboard interface that displays monthly consumption graphs, comparative analytics, and alerts for abnormal usage spikes.</li>
+        <li>Implemented an automated bill generation module that calculates charges based on configurable tariff slabs, applying applicable taxes and dues.</li>
+        <li>Integrated a user login system with separate roles for customers and administrators, demonstrating role-based access control.</li>
+      </ul>
+      <div class="learning-box">
+        <strong>Learning Outcome</strong> — Gained practical experience in full-stack development, database design, and data-driven decision making — skills that complement hardware-centric ECE coursework.
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">SQLite / MySQL</span>
+        <span class="tag">CRUD Operations</span>
+        <span class="tag">Data Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 03 — Skills</div>
+  <h2>Technical <em>arsenal.</em></h2>
+  <p class="skills-intro">A growing toolkit spanning programming languages, hardware platforms, software tools, and core engineering subjects.</p>
+  <div class="skills-grid fade-up">
+    <div class="skill-group">
+      <h4>Programming Languages</h4>
+      <div class="skill-list">
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">VHDL / Verilog</span>
+        <span class="skill-pill">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Hardware &amp; Embedded</h4>
+      <div class="skill-list">
+        <span class="skill-pill">FPGA Design (Xilinx/Intel)</span>
+        <span class="skill-pill">Arduino</span>
+        <span class="skill-pill">Raspberry Pi</span>
+        <span class="skill-pill">Ultrasonic &amp; IR Sensors</span>
+        <span class="skill-pill">Circuit Design &amp; PCB Basics</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Software &amp; Tools</h4>
+      <div class="skill-list">
+        <span class="skill-pill">MATLAB</span>
+        <span class="skill-pill">Vivado / Quartus IDE</span>
+        <span class="skill-pill">Git &amp; GitHub</span>
+        <span class="skill-pill">MS Office Suite</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Core Engineering Subjects</h4>
+      <div class="skill-list">
+        <span class="skill-pill">Basic Engineering</span>
+        <span class="skill-pill">Circuit Theory</span>
+        <span class="skill-pill">Engineering Mathematics</span>
+        <span class="skill-pill">Digital Logic &amp; Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-label">// 04 — Courses</div>
+  <h2>Academic <em>foundation.</em></h2>
+  <div class="course-list fade-up">
+    <div class="course-card">
+      <div class="course-num">01</div>
+      <div class="course-body">
+        <h3>Basic Engineering</h3>
+        <p>Foundational course covering the principles and practices underlying all branches of engineering. Introduced problem-solving frameworks, engineering ethics, measurement systems, and practical laboratory skills that form the bedrock of technical education at VIT.</p>
+        <div class="tags">
+          <span class="tag">Engineering Fundamentals</span>
+          <span class="tag">Laboratory Practice</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-num">02</div>
+      <div class="course-body">
+        <h3>Circuit Theory</h3>
+        <p>Rigorous study of electrical circuit analysis — covering Kirchhoff's laws, network theorems (Thevenin, Norton, superposition), AC circuit analysis, phasor representation, and resonance. Core foundation for all electronics and communication engineering work.</p>
+        <div class="tags">
+          <span class="tag">Network Theorems</span>
+          <span class="tag">AC/DC Analysis</span>
+          <span class="tag">Phasor Diagrams</span>
+          <span class="tag">Resonance Circuits</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-num">03</div>
+      <div class="course-body">
+        <h3>Engineering Mathematics</h3>
+        <p>Advanced mathematical methods essential for ECE — including differential equations, Laplace and Fourier transforms, linear algebra, and probability theory. Directly applicable to signal processing, control systems, and communication theory.</p>
+        <div class="tags">
+          <span class="tag">Differential Equations</span>
+          <span class="tag">Laplace &amp; Fourier</span>
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Probability Theory</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-num">04</div>
+      <div class="course-body">
+        <h3>Digital Logic &amp; Design</h3>
+        <p>Comprehensive introduction to digital systems — Boolean algebra, combinational and sequential logic design, multiplexers, decoders, flip-flops, and finite state machines. Bridged theoretical logic with practical hardware design, directly supporting FPGA project work.</p>
+        <div class="tags">
+          <span class="tag">Boolean Algebra</span>
+          <span class="tag">Logic Gate Design</span>
+          <span class="tag">Sequential Circuits</span>
+          <span class="tag">FSM Modeling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="section-label">// 05 — Academic Reflection</div>
+  <h2>Growth through <em>challenge.</em></h2>
+  <div class="reflection-quote fade-up">
+    <p>"Entering B.Tech ECE, I believed hardware skills alone would define my engineering career. This semester has reshaped that view entirely. I now recognise that the ability to communicate a design — whether through a circuit schematic, a technical report, or a live demonstration — is as important as the design itself. My projects have taught me that engineering is not just about solving a problem, but about making that solution understandable and reproducible by others."</p>
+    <cite>— Konatham Nikhil Reddy · Semester I Reflection</cite>
+  </div>
+  <div class="fade-up" style="overflow-x:auto;">
+    <table class="reflection-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>What I Learned</th>
+          <th>What Improved</th>
+          <th>Still To Develop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Technical Writing</td>
+          <td>Structure formal engineering documents with clarity and precision</td>
+          <td>Concise paragraph construction and logical flow in reports</td>
+          <td>Longer proposals, research papers, and IEEE-format documentation</td>
+        </tr>
+        <tr>
+          <td>Oral Presentation</td>
+          <td>Adapt complex ECE concepts for mixed technical/non-technical audiences</td>
+          <td>Confidence in presenting hardware demos and project walkthroughs</td>
+          <td>Handling detailed technical questions under time pressure</td>
+        </tr>
+        <tr>
+          <td>Hardware Design</td>
+          <td>Systematic debugging and iterative design methodology for FPGA/embedded projects</td>
+          <td>Ability to translate theoretical design into working prototypes</td>
+          <td>Advanced timing analysis, power optimisation, and board-level design</td>
+        </tr>
+        <tr>
+          <td>Software Skills</td>
+          <td>Object-oriented and procedural programming applied to real engineering problems</td>
+          <td>Writing clean, well-documented and modular code</td>
+          <td>Advanced algorithms, database optimisation, and system architecture</td>
+        </tr>
+        <tr>
+          <td>Teamwork</td>
+          <td>Divide technical tasks effectively while maintaining a consistent project vision</td>
+          <td>Meeting deadlines and co-ordinating multi-discipline project deliverables</td>
+          <td>Providing structured peer code reviews and written technical feedback</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 06 — Conclusion &amp; Contact</div>
+  <h2>Let's <em>connect.</em></h2>
+  <div class="contact-grid fade-up">
+    <div class="contact-block">
+      <p>This portfolio presents my academic achievements, technical projects, and personal growth during Semester I of my B.Tech ECE programme at VIT Vellore. From designing FPGA-based hardware systems to developing software applications, each project reflects my commitment to becoming a well-rounded engineer — one who builds with precision and communicates with clarity.</p>
+      <p>I am eager to continue this journey — deepening my expertise in embedded systems and digital design, while developing professional communication and collaborative skills essential in modern engineering practice.</p>
+      <div class="contact-details">
+        <a href="mailto:nikhilreddy.k.2025@vit.ac.in" class="contact-item">
+          <span class="ico">✉</span>
+          <div><span class="lbl">Email</span><span class="val">nikhilreddy.k.2025@vit.ac.in</span></div>
+        </a>
+        <div class="contact-item">
+          <span class="ico">🏛</span>
+          <div><span class="lbl">Institution</span><span class="val">VIT Vellore, Tamil Nadu</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="ico">#</span>
+          <div><span class="lbl">Register No.</span><span class="val">25BEC0190</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-card">
+      <h3>At a glance.</h3>
+      <p>Motivated first-year B.Tech ECE student at VIT Vellore with hands-on project experience in FPGA systems, Java development, and Python web applications.</p>
+      <div class="resume-row">
+        <div class="resume-item"><span class="rkey">Name</span><span class="rval">Konatham Nikhil Reddy</span></div>
+        <div class="resume-item"><span class="rkey">Register No.</span><span class="rval">25BEC0190</span></div>
+        <div class="resume-item"><span class="rkey">Programme</span><span class="rval">B.Tech ECE — VIT Vellore</span></div>
+        <div class="resume-item"><span class="rkey">CGPA (Sem I)</span><span class="rval">8.5 / 10.0</span></div>
+        <div class="resume-item"><span class="rkey">Academic Year</span><span class="rval">2025 – 2026</span></div>
+      </div>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">VHDL</span>
+        <span class="tag">FPGA</span>
+        <span class="tag">Embedded C</span>
+        <span class="tag">Git</span>
+        <span class="tag">MATLAB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Konatham Nikhil Reddy · B.Tech ECE · VIT Vellore · Academic Year 2025–2026</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="mailto:nikhilreddy.k.2025@vit.ac.in">Email</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Activate hero immediately
+  document.querySelector('#hero .fade-up').classList.add('visible');
+</script>
+</body>
+</html>
